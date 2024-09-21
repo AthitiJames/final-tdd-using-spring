@@ -1,14 +1,13 @@
 package com.bank.controller;
 
-import static org.mockito.Mockito.*;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import org.junit.Test;
 
 import com.bank.domain.Account;
-import com.bank.domain.InsufficientFundsException;
-import com.bank.repository.AccountRepository;
-import com.bank.service.TransferService;
 import com.bank.service.internal.AccountService;
 
 public class AccountControllerTest {

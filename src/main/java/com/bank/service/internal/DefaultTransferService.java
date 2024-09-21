@@ -60,6 +60,8 @@ public class DefaultTransferService implements TransferService {
 		this.minimumTransferAmount = minimumTransferAmount;
 	}
 
+	
+
 	@Override
 	@Transactional
 	public TransferReceipt transfer(double amount, String srcAcctId, String dstAcctId) throws InsufficientFundsException{
