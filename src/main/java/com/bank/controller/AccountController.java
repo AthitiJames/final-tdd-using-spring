@@ -11,16 +11,15 @@ import com.bank.domain.InsufficientFundsException;
 import com.bank.domain.TransferReceipt;
 import com.bank.repository.AccountRepository;
 import com.bank.service.TransferService;
+import com.bank.service.internal.AccountService;
 
 @Controller
 @RequestMapping("/account")
 public class AccountController {
-	private AccountRepository repository;
-	private TransferService service;
+	private final AccountService service;
 
-	public AccountController(AccountRepository repository) {
-		this.repository = repository;
-    //TODO Auto-generated constructor stub
+	public AccountController(AccountService service) {
+		this.service = service;
   }
 
   // public AccountRepository getRepository() {
@@ -32,9 +31,9 @@ public class AccountController {
 	// 	this.repository = repository;
 	// }
 
-	public TransferService getService() {
-		return service;
-	}
+	// public TransferService getService() {
+	// 	return service;
+	// }
 
 	// @Autowired
 	// public void setService(TransferService service) {
@@ -43,7 +42,7 @@ public class AccountController {
 
 	@RequestMapping(value = "/{id}", method = RequestMethod.GET)
 	public Account handleById(@PathVariable("id") String accId) {
-		return repository.findById(accId);
+		return service.handleById(accId);
 	}
 
 	// @RequestMapping(value = "/{srcId}/transfer/{amount}/to/{destId}")

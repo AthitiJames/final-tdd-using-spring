@@ -9,6 +9,7 @@ import com.bank.domain.Account;
 import com.bank.domain.InsufficientFundsException;
 import com.bank.repository.AccountRepository;
 import com.bank.service.TransferService;
+import com.bank.service.internal.AccountService;
 
 public class AccountControllerTest {
 	@Test
@@ -17,10 +18,10 @@ public class AccountControllerTest {
 		final String accId = "A123";
 		final Account account = new Account(accId, 100d);
 
-		AccountRepository repository = mock(AccountRepository.class);
-		AccountController controller = new AccountController(repository);
+		AccountService service = mock(AccountService.class);
+		AccountController controller = new AccountController(service);
 
-		when(repository.findById(anyString())).thenReturn(account);
+		when(service.handleById(anyString())).thenReturn(account);
 		// controller.setRepository(repository);
 
 		// when
