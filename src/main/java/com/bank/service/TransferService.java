@@ -26,4 +26,6 @@ public interface TransferService {
 	
 	void setTimeService(TimeService timeService);
 
+	TransferReceipt verifyTransferReceipt(double transferAmount, String a123Id, String c456Id);
+
 }

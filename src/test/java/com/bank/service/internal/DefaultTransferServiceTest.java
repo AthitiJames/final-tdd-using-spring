@@ -225,4 +225,10 @@ public class DefaultTransferServiceTest {
         } catch (InsufficientFundsException ex) {
         }
     }
+
+    @Test
+    public void verifyTransferReceipt() throws InsufficientFundsException {
+        double transferAmount = 100.00;
+        TransferReceipt receipt = transferService.verifyTransferReceipt(transferAmount, A123_ID, C456_ID);
+    }
 }
